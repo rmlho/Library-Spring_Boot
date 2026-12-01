@@ -24,6 +24,7 @@ class IUsersRepositoryTest {
 
     private UsersEntity createUsers(String email, String password) {
         UsersEntity users = UsersEntity.builder()
+                .nameUser("Test User")
                 .email(email)
                 .password(password)
                 .build();
