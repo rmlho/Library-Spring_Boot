@@ -49,6 +49,7 @@ class IBooksRepositoryTest {
         BooksEntity book = BooksEntity.builder()
                 .name(name)
                 .gender(gender)
+                .quantity(1)
                 .author(author)
                 .edition(edition)
                 .publisher(publisher)
