@@ -55,6 +55,18 @@ docker compose down
 
 PostgreSQL data is retained in the `postgres_data` volume when the containers are stopped. To remove the data as well, run `docker compose down -v`.
 
+## Roles and Permissions
+
+New accounts are assigned the `READER` role. Except for registration, login, and API documentation, requests require a valid JWT.
+
+| Role | Responsibilities and access |
+| --- | --- |
+| `READER` | Browse books, request or update their own rentals, return books, view their own rentals, and view fines for their rentals. |
+| `LIBRARY` | Manage books, authors, and publishers; view and manage rentals; list overdue rentals; view and process fines. Can also use reader features. |
+| `ADMIN` | Has library and reader permissions, and can change users' roles to `LIBRARY` or `ADMIN`. |
+
+Role changes are restricted to administrators. Rental and fine lookups available to readers are scoped to the authenticated user's own records.
+
 ## API
 
 The main resources are available at:
